@@ -32,7 +32,7 @@ body {
   gap: var(--field-gap);
 }
 
-.clock > .pair {
+.clock>.pair {
   display: flex;
   gap: 0.125rem;
 }
@@ -53,7 +53,7 @@ body {
   border-radius: 1000px;
 }
 
-.cell > .hand {
+.cell>.hand {
   width: 50%;
   height: var(--cell-border-size);
   background-color: var(--hand-color);
@@ -66,7 +66,7 @@ body {
   transition: rotate 250ms;
 }
 
-.cell > .dot {
+.cell>.dot {
   width: var(--cell-border-size);
   height: var(--cell-border-size);
   position: absolute;
