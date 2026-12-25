@@ -1,5 +1,6 @@
 :root {
   --field-gap: 2rem;
+  --digit-gap: 0.125rem;
 
   --cell-size: 3rem;
   --cell-border-size: max(calc(var(--cell-size) / 16), 1.5px);
@@ -34,14 +35,14 @@ body {
 
 .clock>.pair {
   display: flex;
-  gap: 0.125rem;
+  gap: var(--digit-gap);
 }
 
 .digit {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(6, 1fr);
-  gap: 0.125rem;
+  gap: var(--digit-gap);
 }
 
 .cell {
@@ -101,6 +102,10 @@ body {
 
 @media (max-width: 480px) {
   :root {
-    --cell-size: 0.75rem;
+    /* Six four-column digits, 21 digit gaps, two field gaps, and side clearance. */
+    --cell-size: min(
+      0.75rem,
+      calc((100vw - 21 * var(--digit-gap) - 2 * var(--field-gap) - 0.5rem) / 24)
+    );
   }
 }
